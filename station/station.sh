@@ -3,7 +3,8 @@
 # Indexes $MUSIC_DIR, then continuously picks a random track, publishes
 # now-playing to the metadata bridge, and decodes it to PCM on the shared FIFO
 # that the persistent ffmpeg encoder streams to Icecast.
-# Decoders: ffmpeg+libgme (VGM/VGZ/SPC/NSF/...) and sidplayfp (SID) — no
+# Decoders: ffmpeg+libgme (VGM/VGZ/SPC/NSF/...), ffmpeg+libopenmpt
+# (MOD/XM/IT/S3M) and sidplayfp (SID) — no
 # PulseAudio, tmux, or AUR players required.
 
 MUSIC_DIR="${MUSIC_DIR:-/music}"; MUSIC_DIR="${MUSIC_DIR%/}"
@@ -81,7 +82,11 @@ while true; do
             ffmpeg -hide_banner -loglevel error -t "$dur" -i "$path" -f s16le -ar 44100 -ac 2 - >&3 2>/dev/null ;;
         vgm|vgz|nsf|nsfe|gbs|ay|kss|hes|gym|sap)
             ffmpeg -hide_banner -loglevel error -t "$MAX_TRACK" -i "$path" -f s16le -ar 44100 -ac 2 - >&3 2>/dev/null ;;
-        mp3|flac|wav|ogg|opus|mod|xm|it|s3m)
+        mod|xm|it|s3m)
+            # Tracker modules (ffmpeg's libopenmpt) can jump back in their order
+            # list and run very long, so cap them like the other chip formats.
+            ffmpeg -hide_banner -loglevel error -t "$MAX_TRACK" -i "$path" -f s16le -ar 44100 -ac 2 - >&3 2>/dev/null ;;
+        mp3|flac|wav|ogg|opus)
             ffmpeg -hide_banner -loglevel error -i "$path" -f s16le -ar 44100 -ac 2 - >&3 2>/dev/null ;;
         *) log "unhandled ext: $FILE"; sleep 1 ;;
     esac

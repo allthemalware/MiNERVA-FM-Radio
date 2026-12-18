@@ -1,7 +1,8 @@
 # MiNERVA-FM — all-in-one "station in a box".
 # Indexes a mounted music folder and broadcasts it (radio engine + Icecast +
 # metadata bridge + nginx serving the CRT page), no external audio source needed.
-# Decoders: ffmpeg+libgme (VGM/VGZ/SPC/NSF/...) + sidplayfp (SID).
+# Decoders: ffmpeg+libgme (VGM/VGZ/SPC/NSF/...), ffmpeg+libopenmpt (MOD/XM/IT/S3M)
+# + sidplayfp (SID).
 FROM node:20-bookworm-slim
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \

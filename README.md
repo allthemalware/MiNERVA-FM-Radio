@@ -1,9 +1,9 @@
 # MiNERVA-FM — Radio
 
 A self-hosted chiptune radio. It indexes your retro game-music collection, broadcasts one shared
-stream, and serves a CRT-styled web player with a live spectrum. SID, SPC, VGM/VGZ, NSF, MOD and
-MP3/FLAC/WAV all decode in-container (ffmpeg + libgme, sidplayfp) — no PulseAudio, players, or
-desktop required.
+stream, and serves a CRT-styled web player with a live spectrum. SID, SPC, VGM/VGZ, NSF,
+MOD/XM/IT/S3M and MP3/FLAC/WAV all decode in-container (ffmpeg + libgme/libopenmpt, sidplayfp) — no
+PulseAudio, players, or desktop required.
 
 > [!CAUTION]
 > Ships with placeholder credentials (`ICECAST_SOURCE_PASS=hackme`, `ICECAST_ADMIN_PASS=hackme`,

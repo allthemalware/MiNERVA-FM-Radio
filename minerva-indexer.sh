@@ -14,7 +14,8 @@
 #     .sid             -> whole-file MD5  (the HVSC Songlengths.md5 key)
 #     .spc             -> ID666 song length in seconds
 #     .mp3/.flac/.wav  -> "<seconds>s"    (via ffprobe, if installed)
-#     .vgm/.vgz/.mod   -> empty           (player needs no metadata)
+#     .vgm/.vgz        -> empty           (player needs no metadata)
+#     .mod/.xm/.it/.s3m -> empty          (tracker modules; player caps length)
 #
 # Usage:   ./minerva-indexer.sh [WORK_DIR] [--xlsx]
 #            WORK_DIR   directory to index (default ".")
@@ -43,7 +44,7 @@ done
 
 OUTPUT_CSV="${OUTPUT_CSV:-$WORK_DIR/vgm_catalogue.csv}"
 OUTPUT_XLSX="${OUTPUT_XLSX:-$WORK_DIR/vgm_catalogue.xlsx}"
-EXTS=(vgz vgm spc sid mp3 flac wav mod)
+EXTS=(vgz vgm spc sid mp3 flac wav mod xm it s3m)
 
 # Folders never descended into (matched against the top-level dir path).
 excluded="cli-visualizer|clivisualizer|libvgm|build|__MACOSX|Xtract|DeAccent|indexer|DOCUMENTS"

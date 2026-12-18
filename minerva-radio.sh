@@ -326,7 +326,15 @@ if [ "$1" == "--run-engine" ]; then
             # wedging the stream.
             PULSE_SINK=vgm_radio timeout "$MAX_TRACK" vgmplayer "$file_path" || sleep 1
             ;;
-        *.mod|*.mp3|*.flac|*.wav)
+        *.mod|*.xm|*.it|*.s3m)
+            # Tracker modules can jump back in their order list and run very
+            # long; MAX_TRACK caps them the same way as VGM.
+            timeout "$MAX_TRACK" mpv --no-video --really-quiet \
+                --audio-device=pulse/vgm_radio \
+                --af=loudnorm=I=-14:linear=true \
+                "$file_path" || sleep 1
+            ;;
+        *.mp3|*.flac|*.wav)
             mpv --no-video --really-quiet \
                 --audio-device=pulse/vgm_radio \
                 --af=loudnorm=I=-14:linear=true \
